@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="assets/brand/sever-banner.png" alt="SEVER — Personal AI Operating Environment" width="100%">
+
 # SEVER
 
 ### Personal AI Operating Environment
@@ -91,6 +93,8 @@ SEVER builds on [App_JarvisIsland](https://github.com/Sansay411/App_JarvisIsland
 ---
 
 <div align="center">
+
+<img src="assets/brand/sever-icon.png" alt="SEVER mascot, Living Core" width="112">
 
 **Local-first. Personal. Yours.**
 

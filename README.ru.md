@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="assets/brand/sever-banner.png" alt="SEVER — персональная операционная среда ИИ" width="100%">
+
 # SEVER
 
 ### Персональная операционная среда ИИ
@@ -63,6 +65,8 @@ SEVER развивается на основе [App_JarvisIsland](https://github
 ---
 
 <div align="center">
+
+<img src="assets/brand/sever-icon.png" alt="Фирменный персонаж SEVER, Living Core" width="112">
 
 **Local-first. Personal. Yours.**
 
