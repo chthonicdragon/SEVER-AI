@@ -57,29 +57,7 @@ The goal is a useful, adaptable companion that belongs to its user.
 
 SEVER is built around a shared native Rust/Tauri runtime. The model is a reasoning component, not the owner of the agent's state. Chat, voice, computer interaction and personal space are different interfaces to that runtime.
 
-```mermaid
-flowchart TD
-    U["Voice • chat • desktop"] --> P["Perception: screen and app state"]
-    U --> R["Task broker and cognitive workspace"]
-    P --> R
-    R <--> C["Adaptive context and tool selection"]
-    C <--> L["Local models"]
-    C <--> O["Optional cloud models and delegates"]
-    R --> A["Permission, execution and verification"]
-    A -->|Evidence| R
-    R <--> I["Local identity, memory and skills"]
-    I <--> D["Reflection, intentions and learning"]
-    I <--> W["SeverPC: personal workspace"]
-    R -.-> H["Habitat: embodied environment (planned integration)"]
-    classDef core fill:#302758,stroke:#9b87e9,color:#ffffff
-    classDef input fill:#202c40,stroke:#7496c5,color:#ffffff
-    classDef storage fill:#193b3b,stroke:#54adab,color:#ffffff
-    classDef planned fill:#3a3446,stroke:#b6a5ca,color:#ffffff,stroke-dasharray: 5 4
-    class R,C,D core
-    class U,P,L,O,A input
-    class I,W storage
-    class H planned
-```
+![One identity, many models](assets/diagrams/architecture-en.svg)
 
 The diagram is a conceptual map of the system and its planned integration. It is not a production-readiness claim or an implementation specification.
 
@@ -99,46 +77,13 @@ The diagram is a conceptual map of the system and its planned integration. It is
 
 Rather than silently changing model weights or trusting its own output, SEVER records outcomes and treats newly proposed procedures as candidates. Evaluation and owner approval govern the skill lifecycle.
 
-```mermaid
-flowchart TD
-    A["Task and observed outcome"] --> B["Record experience"] --> C["Reflect and propose a skill"] --> D["Quarantine and evaluate against a baseline"]
-    D --> E{"Evidence of improvement?"}
-    E -->|Yes| F["Owner approval"] --> G["Versioned skill in use"] --> H["Monitor real outcomes"]
-    E -->|No| I["Revise or retain as candidate"]
-    H --> B
-    H --> J["Revoke or roll back if unreliable"]
-    classDef core fill:#302758,stroke:#9b87e9,color:#ffffff
-    classDef input fill:#202c40,stroke:#7496c5,color:#ffffff
-    classDef storage fill:#193b3b,stroke:#54adab,color:#ffffff
-    classDef planned fill:#3a3446,stroke:#b6a5ca,color:#ffffff,stroke-dasharray: 5 4
-    class B,C,D core
-    class A,E,F input
-    class G,H storage
-    class I,J input
-```
+![Learning lifecycle](assets/diagrams/learning-en.svg)
 
-The development build contains experience and reflection mechanisms, sleep/consolidation phases, candidate skills, evaluation scaffolding and simulated tasks. Real-model improvement and long-running behavior still require validation. Continuous weight training, learning by observing a user's workflow, cloud-to-local skill transfer and autonomous self-improvement are research or roadmap directions.
+The development build contains experience and reflection mechanisms, sleep/consolidation phases, candidate skills, evaluation scaffolding and simulated tasks. An initial procedural skill was acquired and reused in a live Windows test. Sustained real-model improvement and long-running behavior still require validation. Continuous weight training, learning by observing a user's workflow, cloud-to-local skill transfer and autonomous self-improvement are research or roadmap directions.
 
 ## Local identity, optional cloud intelligence
 
-```mermaid
-flowchart TD
-    subgraph LOCAL["Local environment"]
-        I["Private local identity and memory"] --> R["Local retrieval"] --> C["Context compiler and privacy policy"]
-        C --> L["Local inference"]
-        L --> E["Result and evidence"]
-        E --> S["Save to local experience when appropriate"] --> I
-    end
-    C --> G["Only authorized task context"] --> O["Optional cloud inference or delegation"]
-    O --> E
-    classDef core fill:#302758,stroke:#9b87e9,color:#ffffff
-    classDef input fill:#202c40,stroke:#7496c5,color:#ffffff
-    classDef storage fill:#193b3b,stroke:#54adab,color:#ffffff
-    classDef planned fill:#3a3446,stroke:#b6a5ca,color:#ffffff,stroke-dasharray: 5 4
-    class C,G core
-    class L,O,E input
-    class I,R,S storage
-```
+![Local identity](assets/diagrams/privacy-en.svg)
 
 The intended privacy boundary keeps the agent's personal history separate from the minimal task context sent to an optional external provider. The current development build has scoped knowledge retrieval and privacy controls; complete protection across every route, and portable encrypted identity archives, remain work in progress.
 
@@ -149,9 +94,9 @@ The intended privacy boundary keeps the agent's personal history separate from t
 | Persistent identity, local memory and model routing | Implemented in development builds; live consistency and resource use are under validation. |
 | Voice, screen perception and desktop actions | Implemented in development builds; robust speech isolation, visual grounding and reliable actions need further testing. |
 | Background tasks, intentions, reflection and sleep | Experimental runtime mechanisms; sustained behavior is not yet validated. |
-| Knowledge library and skill acquisition | Integrated with evaluation and approval paths; real-model benefit is not established. |
-| SeverPC personal workspace and cognitive gym | Integrated in the development branch; Windows acceptance pending. |
-| Habitat and embodied perception | Prototype and planned shared-runtime integration. |
+| Knowledge library and skill acquisition | Integrated with evaluation and approval paths; an initial live local-model skill acquisition and reuse scenario passed; generalization remains unvalidated. |
+| SeverPC personal workspace and cognitive gym | Integrated in the development branch; Windows acceptance ongoing. |
+| Habitat and embodied perception | Integrated with the shared runtime in development builds; full acceptance is ongoing. |
 | Bidirectional learning, portable identity and self-improvement | Roadmap and research. |
 
 ## Development status
@@ -162,14 +107,7 @@ Current work focuses on grounded reasoning, safe computer actions, voice reliabi
 
 ## Roadmap
 
-```mermaid
-flowchart LR
-    A["Public readiness"] --> B["Developer Preview<br/>January 2027 target"] --> C["Public Alpha"] --> D["Public Beta"]
-    classDef current fill:#302758,stroke:#9b87e9,color:#ffffff
-    classDef future fill:#202c40,stroke:#7496c5,color:#ffffff,stroke-dasharray: 5 4
-    class A current
-    class B,C,D future
-```
+![Release roadmap](assets/diagrams/roadmap-en.svg)
 
 - **Public readiness:** privacy, security and licensing review; prepare a sanitized source release.
 - **Developer Preview — January 2027 (target):** publish reviewed source, architecture and development instructions.
