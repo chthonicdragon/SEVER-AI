@@ -124,6 +124,10 @@ Dates are targets, subject to testing and review.
 - Computer actions should respect permissions, user control and verification.
 - We do not claim machine consciousness or subjective experience.
 
+## Downloads
+
+There is nothing to download yet. When builds appear, they will be published only in the releases of this repository. Channels, file checks and the release process are described in [Releases and updates](docs/RELEASES.md).
+
 ## Follow the project
 
 This repository is the public home of SEVER before its source release. There is no downloadable build or email waitlist yet.
